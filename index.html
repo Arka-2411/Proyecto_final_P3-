@@ -3,31 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema Inventario - Tarea 4</title>
+    <title>SGIW 2.0 - Proyecto Final</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
 
     <div class="login-wrapper" id="login-wrapper">
         <div class="login-container">
             <div class="login-header">
-                <h2>Bienvenido</h2>
-                <p>Ingresa tus credenciales para gestionar el inventario</p>
+                <h2><i class="fas fa-cubes"></i> SGIW 2.0</h2>
+                <p>Gestión de Inventario Profesional</p>
             </div>
             
             <form id="login-form">
                 <div class="input-group">
-                    <label for="username">Usuario</label>
-                    <input type="text" id="username" placeholder="Ej: admin" required>
+                    <label>Usuario</label>
+                    <input type="text" id="username" placeholder="Usuario ">
                 </div>
                 
                 <div class="input-group">
-                    <label for="password">Contraseña</label>
-                    <input type="password" id="password" placeholder="Ej: 12345" required>
+                    <label>Contraseña</label>
+                    <input type="password" id="password" placeholder="Contraseña " >
                 </div>
 
-                <button type="submit" id="btnLogin">Ingresar</button>
-                
+                <button type="submit" id="btnLogin">Ingresar <i class="fas fa-arrow-right"></i></button>
                 <p id="login-error" class="error-msg"></p>
             </form>
         </div>
@@ -38,58 +38,94 @@
         <nav class="navbar">
             <h2>📦 Sistema de Inventario</h2>
             <div class="user-info">
-                <span>Admin: <strong>Alfredo</strong></span>
-                <button id="btnLogout" class="btn-logout" onclick="cerrarSesion()">Cerrar Sesión</button>
+                <span><i class="fas fa-user"></i> Admin: <strong>Alfredo</strong></span>
+                <button class="btn-logout" onclick="cerrarSesion()">Cerrar Sesión <i class="fas fa-sign-out-alt"></i></button>
             </div>
         </nav>
 
         <div class="main-content">
-            <div class="card form-card">
-                <h3>Administrar Producto</h3>
-                <form id="product-form">
-                    <input type="hidden" id="edit-index"> 
+            
+            <div class="stats-bar">
+                <div class="stat-card">
+                    <div class="icon-box"><i class="fas fa-box-open"></i></div>
+                    <div>
+                        <h3>Total Productos</h3>
+                        <p id="contador-productos">0</p>
+                    </div>
+                </div>
+                
+                <div class="filter-card">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="buscador" placeholder="Buscar por nombre..." onkeyup="filtrarProductos()">
+                    </div>
                     
-                    <div class="form-group">
-                        <label>Nombre del Producto</label>
-                        <input type="text" id="nombreProducto" placeholder="Ej: Laptop HP" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Precio (RD$)</label>
-                        <input type="number" id="precioProducto" placeholder="Ej: 25000" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Categoría</label>
-                        <select id="categoriaProducto">
-                            <option value="Tecnología">Tecnología</option>
-                            <option value="Hogar">Hogar</option>
-                            <option value="Oficina">Oficina</option>
-                        </select>
-                    </div>
-
-                    <div class="form-actions">
-                        <button type="submit" id="btnGuardar">Guardar Producto</button>
-                        <button type="button" id="btnCancelar" class="hidden" onclick="cancelarEdicion()">Cancelar</button>
-                    </div>
-                </form>
+                    <select id="filtroCategoria" onchange="filtrarProductos()">
+                        <option value="Todos">Todas las Categorías</option>
+                        <option value="Tecnología">Tecnología</option>
+                        <option value="Hogar">Hogar</option>
+                        <option value="Oficina">Oficina</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
             </div>
 
-            <div class="card table-card">
-                <h3>Listado de Existencias</h3>
-                <table class="custom-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nombre</th>
-                            <th>Categoría</th>
-                            <th>Precio</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabla-productos">
-                        </tbody>
-                </table>
+            <div class="content-grid">
+                <div class="card form-card">
+                    <h3><i class="fas fa-plus-circle"></i> Administrar Producto</h3>
+                    <form id="product-form">
+                        <input type="hidden" id="edit-index"> 
+                        
+                        <div class="form-group">
+                            <label>Nombre del Producto</label>
+                            <input type="text" id="nombreProducto" placeholder="Ej: Laptop Dell" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Precio (RD$)</label>
+                            <input type="number" id="precioProducto" placeholder="Ej: 25000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Categoría</label>
+                            <select id="categoriaProducto">
+                                <option value="Tecnología">Tecnología</option>
+                                <option value="Hogar">Hogar</option>
+                                <option value="Oficina">Oficina</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>URL de Imagen (Opcional)</label>
+                            <input type="url" id="imgProducto" placeholder="Pegar enlace de imagen aquí...">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="btnGuardar">Guardar Producto</button>
+                            <button type="button" id="btnCancelar" class="hidden" onclick="cancelarEdicion()">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card table-card">
+                    <h3>Inventario Actual</h3>
+                    <div class="table-container">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Imagen</th> <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-productos">
+                                </tbody>
+                        </table>
+                        <p id="no-results" class="hidden">No se encontraron productos.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
